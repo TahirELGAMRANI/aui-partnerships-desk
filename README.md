@@ -1,0 +1,30 @@
+# AUI Partnerships Desk
+
+B2B partnerships tracker for the AUI Athletics Department: clubs, federations, agencies, universities and suppliers, tracked from prospect to booked camp.
+
+## Open it
+
+Clone the repo and open `index.html` in any browser. It needs no install and no server.
+
+```bash
+git clone https://github.com/TahirELGAMRANI/aui-partnerships-desk.git
+cd aui-partnerships-desk
+open index.html        # macOS
+# start index.html     # Windows
+```
+
+## Where data is saved
+
+- **Opened from this folder:** partners are saved in that browser on that laptop only.
+- **Opened from the claude.ai artifact link:** partners are saved to a shared database that collaborators see live.
+
+Data does not sync between the two.
+
+## Features
+
+- Summary: open pipeline (MAD), booked camps, win rate, follow-ups due
+- 7-stage pipeline, click a stage to filter
+- Partner list with search and type/stage filters
+- Follow-ups list, overdue in red
+- Add, edit and delete partners
+- "Preview with example data" when the desk is empty (never saved)
