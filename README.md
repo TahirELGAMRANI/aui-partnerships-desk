@@ -26,7 +26,7 @@ Data does not sync between the two.
 
 ## Data
 
-The desk opens with 14 Moroccan partners (clubs, federations, agencies, a university, a company and suppliers) dated July 2026. Follow-ups are counted as of 15 July 2026.
+The desk opens with 16 partners dated July 2026: 14 Moroccan clubs, federations, agencies, a university, a company and suppliers, plus the two international teams hosted at AUI in summer 2026 (Ukrainian Track & Field Team and Espérance de Tunis Swimming Team). Follow-ups are counted as of 15 July 2026.
 
 ## Features
 
