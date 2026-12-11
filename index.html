@@ -139,6 +139,7 @@ textarea{resize:vertical;min-height:70px}
 </header>
 
 <main class="wrap">
+  <div class="notice" id="demoNote" hidden><span><b>Demo data.</b> <span id="demoCount"></span> fictional Moroccan partners are loaded so you can try the desk. Edit them freely, or clear them to start with your own.</span><button class="btn ghost" id="clearDemo" type="button">Clear demo data</button><button class="btn danger" id="clearDemoConfirm" type="button" hidden>Confirm: remove demo partners</button></div>
   <div class="notice" id="exampleNote" hidden><span><b>Example data.</b> These partners are made up to show how the desk works. Nothing here is saved.</span><button class="btn ghost" id="hideEx" type="button">Hide examples</button></div>
 
   <section class="kpis" aria-label="Summary">
@@ -244,6 +245,25 @@ const EXAMPLES=[
  {id:"ex7",name:"Sahel Basketball Academy",type:"Club / Academy",stage:"prospect",country:"Côte d'Ivoire",sport:"Basketball",athletes:20,value:70000,next:"Find decision maker",nextDate:isoIn(6),source:"Direct outreach"}
 ];
 
+/* ---------- demo data: fictional Moroccan partners (loaded once in a browser with no saved data) ---------- */
+const DEMO=[
+ {id:"demo01",name:"Académie Atlas Football",type:"Club / Academy",stage:"proposal",country:"Morocco",city:"Fès",contact:"Youssef Alaoui",sport:"Football",athletes:30,value:105000,dates:"6–13 Jul 2027",next:"Call coach to walk through proposal",nextDate:isoIn(1),source:"Referral",notes:"U17 squad. Wants two pitches daily and full board."},
+ {id:"demo02",name:"Club Nautique Bouregreg",type:"Club / Academy",stage:"qualified",country:"Morocco",city:"Rabat",contact:"Salma Bennani",sport:"Swimming",athletes:22,value:66000,next:"Confirm pool slot availability",nextDate:isoIn(4),source:"Direct outreach",notes:"Altitude block before national championships."},
+ {id:"demo03",name:"Ligue Régionale d'Athlétisme Souss",type:"Federation",stage:"booked",country:"Morocco",city:"Agadir",contact:"Hicham Ouazzani",sport:"Athletics",athletes:45,value:162000,dates:"2–12 Aug 2027",next:"Assign camp coordinator",nextDate:isoIn(9),source:"Event",notes:"Middle-distance runners. Altitude training is the main draw."},
+ {id:"demo04",name:"Atlas Sport Voyages",type:"Agency",stage:"contacted",country:"Morocco",city:"Marrakech",contact:"Nadia El Fassi",sport:"Multi-sport",athletes:0,value:80000,next:"Send brochure and agency rate sheet",nextDate:isoIn(-3),source:"Event",notes:"Books European school teams into Morocco."},
+ {id:"demo05",name:"Université Al Massira – Sports Office",type:"University",stage:"booked",country:"Morocco",city:"Casablanca",contact:"Karim Tazi",sport:"Basketball",athletes:16,value:48000,dates:"15–20 Feb 2027",next:"Send rooming list template",nextDate:isoIn(2),source:"Inbound inquiry"},
+ {id:"demo06",name:"Ifrane Santé Services",type:"Service supplier",stage:"retained",country:"Morocco",city:"Ifrane",contact:"Dr. Amina Chraibi",sport:"—",athletes:0,value:0,next:"Renew on-call medical agreement",nextDate:isoIn(25),source:"Direct outreach",notes:"Physio and on-call doctor for all camps."},
+ {id:"demo07",name:"Transports Moyen Atlas",type:"Service supplier",stage:"retained",country:"Morocco",city:"Meknès",contact:"Rachid Benjelloun",sport:"—",athletes:0,value:0,next:"Get summer coach rates",nextDate:isoIn(14),source:"Referral",notes:"Airport transfers from Fès-Saïss."},
+ {id:"demo08",name:"Tanger Rugby Academy",type:"Club / Academy",stage:"prospect",country:"Morocco",city:"Tanger",contact:"",sport:"Rugby",athletes:26,value:78000,next:"Find head coach contact",nextDate:isoIn(6),source:"Direct outreach"},
+ {id:"demo09",name:"Association Sportive Oujda Basket",type:"Club / Academy",stage:"proposal",country:"Morocco",city:"Oujda",contact:"Mehdi Lahlou",sport:"Basketball",athletes:18,value:54000,dates:"Late Jun 2027",next:"Follow up on proposal sent last week",nextDate:isoIn(0),source:"Direct outreach"},
+ {id:"demo10",name:"Fédération Régionale de Tennis Nord",type:"Federation",stage:"qualified",country:"Morocco",city:"Tétouan",contact:"Leila Amrani",sport:"Tennis",athletes:24,value:72000,next:"Site visit with technical director",nextDate:isoIn(11),source:"Referral"},
+ {id:"demo11",name:"Kénitra Volleyball Club",type:"Club / Academy",stage:"lost",country:"Morocco",city:"Kénitra",contact:"Omar Sefrioui",sport:"Volleyball",athletes:14,value:38000,source:"Direct outreach",notes:"Chose a cheaper coastal venue."},
+ {id:"demo12",name:"Groupe Océan Assurances – Team Building",type:"Corporate",stage:"contacted",country:"Morocco",city:"Casablanca",contact:"Imane Berrada",sport:"Team building",athletes:60,value:90000,next:"Share weekend package options",nextDate:isoIn(5),source:"Inbound inquiry"},
+ {id:"demo13",name:"El Jadida Handball Academy",type:"Club / Academy",stage:"booked",country:"Morocco",city:"El Jadida",contact:"Anas Kettani",sport:"Handball",athletes:20,value:60000,dates:"20–26 Mar 2027",next:"Collect deposit",nextDate:isoIn(-1),source:"Referral"},
+ {id:"demo14",name:"Maroc Elite Sports Management",type:"Agency",stage:"qualified",country:"Morocco",city:"Rabat",contact:"Sofia Idrissi",sport:"Football",athletes:12,value:45000,next:"Prepare quote for pro players' pre-season",nextDate:isoIn(3),source:"Agency"}
+];
+const isDemo=p=>String(p.id||"").startsWith("demo");
+
 /* ---------- state ---------- */
 let partners=[], showExamples=false, mode="connecting", canWrite=true, db=null, coll=null;
 let filt={q:"",type:"",stage:""};
@@ -256,6 +276,8 @@ function list(){return showExamples&&partners.length===0?EXAMPLES:partners}
 function render(){
   const L=list(), ex=L===EXAMPLES;
   $("#exampleNote").hidden=!ex;
+  const dn=mode==="local"?partners.filter(isDemo).length:0;
+  $("#demoNote").hidden=!dn; $("#demoCount").textContent=dn;
   const open=L.filter(p=>OPEN.includes(p.stage)), won=L.filter(p=>WON.includes(p.stage)), lost=L.filter(p=>p.stage==="lost");
   $("#kOpen").textContent=open.length; $("#kOpenV").textContent=mad(open.reduce((a,p)=>a+(+p.value||0),0))+" in play";
   $("#kBooked").textContent=won.length; $("#kBookedV").textContent=mad(won.reduce((a,p)=>a+(+p.value||0),0))+" confirmed";
@@ -278,7 +300,7 @@ function render(){
   $("#rows").innerHTML=rows.map(p=>{const s=stageOf(p.stage);const d=dayDiff(p.nextDate);
     const dc=d==null?"":d<0?"over":d<=7?"soon":"";
     const when=d==null?"":d<0?`${-d}d overdue`:d===0?"today":d===1?"tomorrow":`in ${d}d`;
-    return `<tr data-id="${esc(p.id)}" tabindex="0"><td><div class="pname">${esc(p.name)}${ex?'<span class="ex">Example</span>':''}</div><div class="sub">${esc([p.city,p.country].filter(Boolean).join(", "))}${p.sport&&p.sport!=="—"?" · "+esc(p.sport):""}</div></td>
+    return `<tr data-id="${esc(p.id)}" tabindex="0"><td><div class="pname">${esc(p.name)}${ex?'<span class="ex">Example</span>':isDemo(p)?'<span class="ex">Demo</span>':''}</div><div class="sub">${esc([p.city,p.country].filter(Boolean).join(", "))}${p.sport&&p.sport!=="—"?" · "+esc(p.sport):""}</div></td>
     <td>${esc(p.type)}</td><td><span class="pill" style="--c:${s.c}"><span class="dot"></span>${esc(s.t)}</span></td>
     <td class="num">${p.athletes?esc(p.athletes):"–"}</td><td class="num">${p.value?Math.round(p.value).toLocaleString("en-US"):"–"}</td>
     <td>${p.next?`<div>${esc(p.next)}</div>`:""}${when?`<div class="due ${dc}">${esc(when)}</div>`:""}</td></tr>`}).join("");
@@ -307,6 +329,8 @@ $("#fType").onchange=e=>{filt.type=e.target.value;render()};
 $("#fStage").onchange=e=>{filt.stage=e.target.value;render()};
 $("#showEx").onclick=()=>{showExamples=true;render()};
 $("#hideEx").onclick=()=>{showExamples=false;render()};
+$("#clearDemo").onclick=()=>{$("#clearDemo").hidden=true;$("#clearDemoConfirm").hidden=false};
+$("#clearDemoConfirm").onclick=()=>{partners=partners.filter(p=>!isDemo(p));lsSave();$("#clearDemo").hidden=false;$("#clearDemoConfirm").hidden=true;render();toast("Demo partners removed")};
 
 /* ---------- editor ---------- */
 const F=["name","type","stage","country","city","contact","email","sport","athletes","value","dates","next","nextDate","source","notes"];
@@ -364,7 +388,11 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clea
 /* ---------- storage ---------- */
 function setStatus(txt,live){const s=$("#status");s.textContent=txt;s.classList.toggle("live",!!live)}
 function useLocal(){
-  mode="local";partners=lsLoad();setStatus("Saved in this browser only");render();
+  mode="local";
+  let raw=null;try{raw=localStorage.getItem(LS)}catch(e){}
+  if(raw===null){partners=DEMO.map(p=>({...p}));try{localStorage.setItem(LS,JSON.stringify(partners))}catch(e){}}
+  else partners=lsLoad();
+  setStatus("Saved in this browser only");render();
 }
 async function start(){
   render();

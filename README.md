@@ -9,8 +9,8 @@ Clone the repo and open `index.html` in any browser. It needs no install and no 
 ```bash
 git clone https://github.com/TahirELGAMRANI/aui-partnerships-desk.git
 cd aui-partnerships-desk
-open index.html        # macOS
-# start index.html     # Windows
+open index.html                 # macOS
+# start index.html              # Windows (Command Prompt)
 ```
 
 ## Where data is saved
@@ -19,6 +19,10 @@ open index.html        # macOS
 - **Opened from the claude.ai artifact link:** partners are saved to a shared database that collaborators see live.
 
 Data does not sync between the two.
+
+## Demo data
+
+The first time the desk opens in a browser, it loads 14 **fictional** Moroccan partners (clubs, federations, agencies, universities, suppliers) so you can try it right away. They are marked "Demo". Use **Clear demo data** at the top to remove them and start with your own.
 
 ## Features
 
