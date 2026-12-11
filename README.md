@@ -24,9 +24,9 @@ open index.html                 # macOS
 
 Data does not sync between the two.
 
-## Demo data
+## Data
 
-The first time the desk opens in a browser, it loads 14 **fictional** Moroccan partners (clubs, federations, agencies, universities, suppliers) so you can try it right away. The demo is set in **July 2026**: all follow-up and camp dates fall in July, and while demo partners are loaded the desk counts follow-ups as of 15 July 2026. They are marked "Demo". Use **Clear demo data** at the top to remove them and start with your own.
+The desk opens with 14 Moroccan partners (clubs, federations, agencies, a university, a company and suppliers) dated July 2026. Follow-ups are counted as of 15 July 2026.
 
 ## Features
 
@@ -35,4 +35,3 @@ The first time the desk opens in a browser, it loads 14 **fictional** Moroccan p
 - Partner list with search and type/stage filters
 - Follow-ups list, overdue in red
 - Add, edit and delete partners
-- "Preview with example data" when the desk is empty (never saved)
