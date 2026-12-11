@@ -4,6 +4,10 @@ B2B partnerships tracker for the AUI Athletics Department: clubs, federations, a
 
 ## Open it
 
+**Live version:** https://tahirelgamrani.github.io/aui-partnerships-desk/ (opens in any browser, no account needed)
+
+Or run it from your own copy:
+
 Clone the repo and open `index.html` in any browser. It needs no install and no server.
 
 ```bash
